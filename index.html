@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lendas de Morro do Chapéu (Bahia) — Histórias que o povo conta</title>
+  <meta name="description" content="Lendas e histórias populares de Morro do Chapéu, na Chapada Diamantina: Demétrio, o Beco que Fecha na Quaresma, o Cavaleiro da Rua do Ventura, o Lobisomem, a Sereia do Pó‑Só e o Vaqueiro da Mata do Pó‑Só." />
+  <meta name="keywords" content="Morro do Chapéu, lendas, Bahia, Chapada Diamantina, folclore, histórias populares" />
+  <meta property="og:title" content="Lendas de Morro do Chapéu (Bahia)" />
+  <meta property="og:description" content="Conheça as lendas mais famosas contadas pelo povo de Morro do Chapéu, na Chapada Diamantina." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <style>
+    :root{
+      --bg: #0f172a;        /* slate-900 */
+      --panel: #111827;     /* gray-900 */
+      --muted: #94a3b8;     /* slate-400 */
+      --text: #e5e7eb;      /* gray-200 */
+      --accent: #22d3ee;    /* cyan-400 */
+      --accent-2: #a78bfa;  /* violet-400 */
+      --ring: rgba(34,211,238,.35);
+    }
+    * { box-sizing: border-box; }
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 70% -10%, rgba(167,139,250,.15), transparent), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a{ color: var(--accent); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+    header{
+      position: relative; overflow: hidden; isolation: isolate;
+      background: linear-gradient(120deg, rgba(34,211,238,.08), rgba(167,139,250,.08));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .container{ max-width: 1050px; margin: 0 auto; padding: 24px; }
+    .hero{ display: grid; gap: 16px; padding: 48px 0; align-items: center; }
+    .hero h1{ font-size: clamp(2rem, 3.5vw, 3rem); margin: 0 0 8px; letter-spacing:.3px; }
+    .hero p{ margin:0; color: var(--muted); max-width: 64ch; }
+    .badge{ display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.08); color:var(--muted); background: rgba(255,255,255,.02); font-size:.9rem }
+    nav.toc{ background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 16px; }
+    nav.toc h2{ margin:0 0 8px; font-size:1.05rem; color:#dbeafe; letter-spacing:.2px }
+    .toc ul{ list-style:none; padding:0; margin:0; display:grid; gap:8px }
+    .toc li a{ display:block; padding:10px 12px; border-radius:12px; background: rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.05) }
+    .grid{ display:grid; grid-template-columns: 1fr; gap: 24px; }
+    @media(min-width: 900px){ .grid{ grid-template-columns: 1fr 320px; } }
+    section.legend{ background: rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.06); border-radius: 18px; padding: 18px; }
+    section.legend h3{ margin-top:0; font-size:1.4rem }
+    figure{ margin:0 0 10px; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.06) }
+    figure img{ width:100%; height:auto; display:block; }
+    .meta{ display:flex; gap:12px; flex-wrap:wrap; color: var(--muted); font-size:.95rem }
+    .chip{ padding:4px 10px; border:1px solid rgba(255,255,255,.08); border-radius:999px; background: rgba(255,255,255,.02) }
+    footer{ margin-top: 48px; border-top: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.02); }
+    .credits{ color: var(--muted); font-size:.95rem }
+    .cta{ display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background: linear-gradient(90deg, rgba(34,211,238,.25), rgba(167,139,250,.25)); border:1px solid rgba(255,255,255,.12) }
+    .note{ color: var(--muted); font-size:.93rem }
+    .search{ display:flex; gap:8px; margin-top: 10px }
+    .search input{ flex:1; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background: rgba(17,24,39,.6); color: var(--text); outline-color: var(--ring) }
+    .search button{ padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background: rgba(34,211,238,.12); color: var(--text); cursor:pointer }
+    .search button:hover{ filter: brightness(1.1) }
+    /* Smooth anchor scroll */
+    html{ scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container hero">
+      <span class="badge">Folclore · Chapada Diamantina · Bahia</span>
+      <h1>Lendas de Morro do Chapéu</h1>
+      <p>Uma coleção de histórias que o povo conta — mistérios, aparições e causos que atravessam gerações em Morro do Chapéu (BA). Use o índice para navegar pelas lendas.</p>
+      <div class="search" role="search">
+        <input id="q" type="search" placeholder="Pesquisar lendas (ex.: sereia, quaresma, cavaleiro)" aria-label="Pesquisar lendas" />
+        <button onclick="filtrar()" aria-label="Filtrar">Buscar</button>
+      </div>
+      <p class="note">Dica: quer ver no mapa? <a href="https://www.google.com/maps/search/?api=1&query=Morro+do+Chapéu+BA" target="_blank" rel="noopener">Abrir Morro do Chapéu no Google Maps</a>.</p>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <div>
+      <!-- LENDAS -->
+      <section id="demetrio" class="legend" data-tags="gigante crescimento demetrio">
+        <h3>Demétrio — o homem que crescia</h3>
+        <figure>
+          <!-- Substitua a imagem abaixo por uma foto livre/autorais -->
+          <img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Silhueta alta sobre casas antigas ao entardecer"/>
+        </figure>
+        <p>Dizem que Demétrio andava pela cidade como qualquer pessoa — até que, de repente, começava a <strong>crescer</strong> sem parar, alcançando janelas e telhados. Ninguém sabia explicar: milagre, assombro ou exagero de pescador?</p>
+        <div class="meta">
+          <span class="chip">Crescimento sobrenatural</span>
+          <span class="chip">Centro da cidade</span>
+        </div>
+      </section>
+
+      <section id="beco-quaresma" class="legend" data-tags="beco quaresma meia-noite rua fecha">
+        <h3>O Beco que fecha na Quaresma</h3>
+        <figure>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1200&auto=format&fit=crop" alt="Beco estreito, escuro, com luz amarelada"/>
+        </figure>
+        <p>Na <strong>Quaresma</strong>, à meia-noite, um beco da cidade teria vida própria: <em>fechava-se</em>, ficava escuro e ecoava vozes. Quem passava por ali jurava ouvir passos atrás de si.</p>
+        <div class="meta">
+          <span class="chip">Quaresma</span>
+          <span class="chip">Assombração urbana</span>
+        </div>
+      </section>
+
+      <section id="cavaleiro-ventura" class="legend" data-tags="cavaleiro rua do ventura cavalo invisível">
+        <h3>O Cavaleiro da Rua do Ventura</h3>
+        <figure>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1444855569765-3e84701466d4?q=80&w=1200&auto=format&fit=crop" alt="Rua antiga com calçamento e luz baixa, atmosfera misteriosa"/>
+        </figure>
+        <p>Moradores ouviam as <strong>pisadas de um cavalo</strong> e o tinir de arreios cruzando a Rua do Ventura — mas nunca viam ninguém. Um cavaleiro <em>invisível</em> ou apenas o vento brincando com a imaginação?</p>
+        <div class="meta">
+          <span class="chip">Aparição sonora</span>
+          <span class="chip">Rua do Ventura</span>
+        </div>
+      </section>
+
+      <section id="lobisomem" class="legend" data-tags="lobisomem quaresma criatura cachorro preto">
+        <h3>O Lobisomem</h3>
+        <figure>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200&auto=format&fit=crop" alt="Lua cheia sobre a mata"/>
+        </figure>
+        <p>Na época da Quaresma, um <strong>animal negro e feroz</strong> rondava as ruas e sítios. Chamavam-no de lobisomem. Uns garantem que atacava galinheiros; outros, que só assustava quem chegava tarde.</p>
+        <div class="meta">
+          <span class="chip">Criatura folclórica</span>
+          <span class="chip">Noite de lua</span>
+        </div>
+      </section>
+
+      <section id="sereia-poso" class="legend" data-tags="sereia pó-só canto mata caixa d'água">
+        <h3>A Sereia do Pó‑Só</h3>
+        <figure>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1520986606214-8b456906c813?q=80&w=1200&auto=format&fit=crop" alt="Lago escuro na borda de uma mata"/>
+        </figure>
+        <p>Ao cair da tarde, perto da antiga caixa d’água e da mata do Pó‑Só, uma <strong>voz encantadora</strong> chamava os distraídos. Quem seguia o canto dizia ter visto uma mulher de beleza impossível — a <em>Sereia</em>.</p>
+        <div class="meta">
+          <span class="chip">Encantamento</span>
+          <span class="chip">Mata do Pó‑Só</span>
+        </div>
+      </section>
+
+      <section id="vaqueiro-poso" class="legend" data-tags="vaqueiro mata pó-só sumiço sumidouro">
+        <h3>O Vaqueiro da Mata do Pó‑Só</h3>
+        <figure>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200&auto=format&fit=crop" alt="Clareira de mata com trilha de terra"/>
+        </figure>
+        <p>Fala-se de um vaqueiro que, junto de seu cavalo e uma vaca, <strong>sumiu</strong> num buraco escondido na mata. À noite, haveria quem ainda ouvisse mugidos e relinchos vindo de lugar nenhum.</p>
+        <div class="meta">
+          <span class="chip">Desaparecimento misterioso</span>
+          <span class="chip">Lenda rural</span>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <nav class="toc" aria-label="Índice das lendas">
+        <h2>Índice</h2>
+        <ul>
+          <li><a href="#demetrio">Demétrio — o homem que crescia</a></li>
+          <li><a href="#beco-quaresma">O Beco que fecha na Quaresma</a></li>
+          <li><a href="#cavaleiro-ventura">O Cavaleiro da Rua do Ventura</a></li>
+          <li><a href="#lobisomem">O Lobisomem</a></li>
+          <li><a href="#sereia-poso">A Sereia do Pó‑Só</a></li>
+          <li><a href="#vaqueiro-poso">O Vaqueiro da Mata do Pó‑Só</a></li>
+        </ul>
+      </nav>
+
+      <section class="legend" style="margin-top:24px">
+        <h3>Como usar este site</h3>
+        <p>Este é um arquivo <strong>HTML único</strong>. Você pode colocar direto no seu hospedagem ou abrir no navegador. Substitua as imagens por fotos próprias e, se quiser, acrescente fontes no final.</p>
+        <a class="cta" href="#fontes">Adicionar fontes & créditos</a>
+      </section>
+
+      <section class="legend" id="fontes" style="margin-top:24px">
+        <h3>Fontes e referências</h3>
+        <p class="note">Inclua aqui os links e livros que você consultou. Ex.: blogs locais, registros de folclore e entrevistas com moradores.</p>
+        <ul>
+          <li><em>Exemplo de fonte 1</em> — título do artigo (ano)</li>
+          <li><em>Exemplo de fonte 2</em> — título do blog (ano)</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="credits">© <span id="ano"></span> Lendas de Morro do Chapéu · Feito com carinho na Bahia.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Filtragem simples por termo
+    function filtrar(){
+      const termo = (document.getElementById('q').value || '').toLowerCase().trim();
+      const cards = document.querySelectorAll('section.legend');
+      cards.forEach(card => {
+        if(!termo){ card.style.display = ''; return; }
+        const txt = card.innerText.toLowerCase();
+        const tags = (card.getAttribute('data-tags')||'').toLowerCase();
+        card.style.display = (txt.includes(termo) || tags.includes(termo)) ? '' : 'none';
+      });
+    }
+    // Atualiza ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
